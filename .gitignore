@@ -1,0 +1,4 @@
+node_modules/
+Backend/database.sqlite
+Frontend/dist/
+.env
