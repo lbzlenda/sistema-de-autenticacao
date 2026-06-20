@@ -4,7 +4,6 @@ const db = require("../db");
 
 const router = express.Router();
 
-// Validações reutilizáveis
 function validateRegisterBody(body) {
   const errors = [];
   const { name, email, password, confirmPassword } = body;
@@ -73,6 +72,30 @@ router.post("/login", (req, res) => {
   return res.status(200).json({
     message: "Login realizado com sucesso!",
     user: { id: user.id, name: user.name, email: user.email },
+  });
+});
+
+// GET /auth/users?page=1&limit=5
+router.get("/users", (req, res) => {
+  const page = Math.max(1, parseInt(req.query.page) || 1);
+  const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 5));
+  const offset = (page - 1) * limit;
+
+  const { count: total } = db
+    .prepare("SELECT COUNT(*) as count FROM users")
+    .get();
+
+  const users = db
+    .prepare(
+      "SELECT id, name, email, created_at FROM users ORDER BY created_at DESC LIMIT ? OFFSET ?"
+    )
+    .all(limit, offset);
+
+  return res.json({
+    users,
+    total,
+    page,
+    totalPages: Math.max(1, Math.ceil(total / limit)),
   });
 });
 

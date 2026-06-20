@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: authapp-backend
+    env: node
+    rootDir: Backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: CLIENT_URL
+        fromGroup: authapp

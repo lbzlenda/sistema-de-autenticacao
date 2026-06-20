@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import api from "../api/axios";
+import { useAuth } from "../context/AuthContext";
 
-export default function RegisterForm({ onSwitchToLogin }) {
+export default function RegisterForm() {
+  const { setView } = useAuth();
   const [serverMsg, setServerMsg] = useState(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -48,7 +50,10 @@ export default function RegisterForm({ onSwitchToLogin }) {
             placeholder="Seu nome completo"
             {...register("name", {
               required: "Nome é obrigatório.",
-              minLength: { value: 2, message: "Nome deve ter pelo menos 2 caracteres." },
+              minLength: {
+                value: 2,
+                message: "Nome deve ter pelo menos 2 caracteres.",
+              },
             })}
           />
           {errors.name && <span className="error">{errors.name.message}</span>}
@@ -68,7 +73,9 @@ export default function RegisterForm({ onSwitchToLogin }) {
               },
             })}
           />
-          {errors.email && <span className="error">{errors.email.message}</span>}
+          {errors.email && (
+            <span className="error">{errors.email.message}</span>
+          )}
         </div>
 
         <div className="field">
@@ -79,10 +86,15 @@ export default function RegisterForm({ onSwitchToLogin }) {
             placeholder="Mínimo 6 caracteres"
             {...register("password", {
               required: "Senha é obrigatória.",
-              minLength: { value: 6, message: "Senha deve ter pelo menos 6 caracteres." },
+              minLength: {
+                value: 6,
+                message: "Senha deve ter pelo menos 6 caracteres.",
+              },
             })}
           />
-          {errors.password && <span className="error">{errors.password.message}</span>}
+          {errors.password && (
+            <span className="error">{errors.password.message}</span>
+          )}
         </div>
 
         <div className="field">
@@ -93,8 +105,7 @@ export default function RegisterForm({ onSwitchToLogin }) {
             placeholder="Repita a senha"
             {...register("confirmPassword", {
               required: "Confirmação de senha é obrigatória.",
-              validate: (val) =>
-                val === password || "As senhas não coincidem.",
+              validate: (val) => val === password || "As senhas não coincidem.",
             })}
           />
           {errors.confirmPassword && (
@@ -113,7 +124,7 @@ export default function RegisterForm({ onSwitchToLogin }) {
 
       <p className="switch">
         Já tem conta?{" "}
-        <button className="link-btn" onClick={onSwitchToLogin}>
+        <button className="link-btn" onClick={() => setView("login")}>
           Entrar
         </button>
       </p>

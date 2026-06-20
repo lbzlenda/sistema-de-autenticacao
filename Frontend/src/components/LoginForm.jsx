@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import api from "../api/axios";
+import { useAuth } from "../context/AuthContext";
 
-export default function LoginForm({ onSwitchToRegister, onLoginSuccess }) {
+export default function LoginForm() {
+  const { login, setView } = useAuth();
   const [serverMsg, setServerMsg] = useState(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -22,7 +24,7 @@ export default function LoginForm({ onSwitchToRegister, onLoginSuccess }) {
       });
       setIsSuccess(true);
       setServerMsg(res.data.message);
-      onLoginSuccess(res.data.user);
+      login(res.data.user);
     } catch (err) {
       setIsSuccess(false);
       setServerMsg(
@@ -63,7 +65,9 @@ export default function LoginForm({ onSwitchToRegister, onLoginSuccess }) {
               required: "Senha é obrigatória.",
             })}
           />
-          {errors.password && <span className="error">{errors.password.message}</span>}
+          {errors.password && (
+            <span className="error">{errors.password.message}</span>
+          )}
         </div>
 
         {serverMsg && (
@@ -77,7 +81,7 @@ export default function LoginForm({ onSwitchToRegister, onLoginSuccess }) {
 
       <p className="switch">
         Não tem conta?{" "}
-        <button className="link-btn" onClick={onSwitchToRegister}>
+        <button className="link-btn" onClick={() => setView("register")}>
           Cadastrar-se
         </button>
       </p>

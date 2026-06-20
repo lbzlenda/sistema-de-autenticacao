@@ -1,21 +1,10 @@
-import { useState } from "react";
+import { useAuth } from "./context/AuthContext";
 import RegisterForm from "./components/RegisterForm";
 import LoginForm from "./components/LoginForm";
 import Dashboard from "./components/Dashboard";
 
 export default function App() {
-  const [view, setView] = useState("login"); // "login" | "register" | "dashboard"
-  const [loggedUser, setLoggedUser] = useState(null);
-
-  const handleLoginSuccess = (user) => {
-    setLoggedUser(user);
-    setView("dashboard");
-  };
-
-  const handleLogout = () => {
-    setLoggedUser(null);
-    setView("login");
-  };
+  const { view } = useAuth();
 
   return (
     <div className="page">
@@ -24,18 +13,9 @@ export default function App() {
       </header>
 
       <main className="main">
-        {view === "login" && (
-          <LoginForm
-            onSwitchToRegister={() => setView("register")}
-            onLoginSuccess={handleLoginSuccess}
-          />
-        )}
-        {view === "register" && (
-          <RegisterForm onSwitchToLogin={() => setView("login")} />
-        )}
-        {view === "dashboard" && (
-          <Dashboard user={loggedUser} onLogout={handleLogout} />
-        )}
+        {view === "login" && <LoginForm />}
+        {view === "register" && <RegisterForm />}
+        {view === "dashboard" && <Dashboard />}
       </main>
     </div>
   );
